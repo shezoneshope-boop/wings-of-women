@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Wings of Women — ഇനി നീ ഒറ്റയ്ക്കല്ല</title>
+<meta name="description" content="Wings of Women · Kanal Koottu — Empower, Encourage, Elevate. ഇനി നീ ഒറ്റയ്ക്കല്ല.">
+<!-- Start fetching the opening film immediately (portrait cut on
+     portrait screens, landscape on wider ones) so it can play on open
+     instead of waiting for the page script. -->
+<link rel="preload" as="video" type="video/mp4" fetchpriority="high" media="(max-aspect-ratio: 1/1)" href="assets/media-c6ade25bee.mp4">
+<link rel="preload" as="video" type="video/mp4" fetchpriority="high" media="(min-aspect-ratio: 1/1)" href="assets/media-bf0dcc4d35.mp4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Noto+Sans+Malayalam:wght@400;600;800&family=Noto+Serif+Malayalam:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FFF8EE;--paper:#FFFDF8;--blush:#F9DCE7;--blush2:#F3B9CF;
+  --plum:#5C0A2E;--plum2:#7A123E;--pink:#C2185B;--pink2:#E93A7E;
+  --gold:#C6A15B;--gold2:#E5C98C;--ink:#3A1626;--muted:#7A5568;
+  --line:rgba(92,10,46,.16);--card:#FFFFFF;--soft:#FFF1F5;
+  --shadow:0 18px 44px rgba(92,10,46,.16);
+}
+@media (prefers-color-scheme:dark){
+  :root{--ivory:#1E0714;--paper:#270A1A;--blush:#3D1228;--blush2:#5A1A38;--plum:#F7D6E0;--plum2:#F2A9C4;--pink:#F06292;--pink2:#F48FB1;--gold:#D9B978;--gold2:#E5C98C;--ink:#FCEFF4;--muted:#D8A9BC;--line:rgba(247,214,224,.18);--card:#2E0D1E;--soft:#351124;--shadow:0 18px 44px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;color:var(--ink);line-height:1.55;overflow:hidden;
+  font-family:"Manjari","Noto Sans Malayalam",system-ui,sans-serif;
+  background:
+    radial-gradient(720px 520px at 12% 8%,rgba(233,58,126,.35),transparent 65%),
+    radial-gradient(680px 520px at 90% 92%,rgba(198,161,91,.32),transparent 65%),
+    linear-gradient(150deg,#3D0A22,#5C0A2E 55%,#8E1247);
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+.ml{font-family:"Noto Sans Malayalam","Manjari",sans-serif}
+.serif{font-family:"Playfair Display","Noto Sans Malayalam",serif}
+
+/* ---------- app shell ---------- */
+.app{
+  position:relative;display:flex;flex-direction:column;
+  width:min(540px,100%);height:100dvh;margin-inline:auto;
+  background:var(--ivory);overflow:hidden;
+}
+@media(min-width:640px){
+  .app{height:calc(100dvh - 40px);margin-top:20px;border-radius:38px;box-shadow:0 40px 100px rgba(0,0,0,.5);border:1px solid rgba(255,248,238,.35)}
+}
+.topbar{
+  flex:none;display:flex;align-items:center;gap:.6rem;
+  padding:.55rem .9rem;background:color-mix(in srgb,var(--ivory) 92%,transparent);
+  border-bottom:1px solid var(--line);z-index:20;
+}
+.iconbtn{
+  flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);display:grid;place-items:center;padding:0;
+}
+.iconbtn svg{width:22px;height:22px;stroke:var(--plum);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.brandbtn{
+  flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;background:none;border:0;
+  padding:.2rem;text-align:left;min-height:46px;
+}
+.brandbtn img{width:66px;height:38px;border-radius:10px;object-fit:contain;border:1.5px solid var(--gold);flex:none;background:#07070F}
+.brandbtn b{display:block;font-family:"Playfair Display",serif;color:var(--plum);font-size:1.02rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandbtn span{display:block;font-size:.78rem;color:var(--pink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langtog{flex:none;display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langtog button{
+  border:0;background:transparent;border-radius:999px;min-height:40px;min-width:48px;
+  padding:.3rem .7rem;font-weight:800;color:var(--muted);font-size:.9rem;
+}
+.langtog button[aria-pressed="true"]{background:var(--pink);color:#fff}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.screen{display:none;padding:.85rem 1.1rem 1.6rem;animation:screenIn .32s ease both}
+.screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}}
+
+/* ---------- bottom nav ---------- */
+.bottomnav{
+  flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+  background:var(--card);border-top:1px solid var(--line);
+  padding:.45rem .5rem calc(.45rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:20;
+}
+.bottomnav button{
+  border:0;background:transparent;border-radius:16px;min-height:56px;padding:.35rem .1rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:.74rem;font-weight:800;color:var(--muted);line-height:1.15;
+}
+.bottomnav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bottomnav button[aria-current="page"]{background:var(--soft);color:var(--pink)}
+
+/* ---------- home ---------- */
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;font-weight:800;color:var(--pink);margin:0;text-align:center}
+.hero{text-align:center;padding:.4rem 0 .2rem}
+.hero h1{
+  font-family:"Noto Sans Malayalam","Playfair Display",serif;font-weight:800;color:var(--plum);
+  font-size:clamp(1.85rem,8vw,2.45rem);line-height:1.22;margin:.3rem 0 .05rem;
+}
+.hero .sub{color:var(--muted);font-weight:700;margin:0 0 .7rem}
+.logobtn{
+  position:relative;display:block;margin:0 auto;padding:0;border:0;background:none;
+  width:min(500px,100%);border-radius:22px;
+}
+.logobtn::before{content:"";position:absolute;inset:-8px;border:2px solid var(--gold);border-radius:28px;pointer-events:none;animation:logoRing 1.9s ease-out infinite}
+@keyframes logoRing{0%{transform:scale(.98);opacity:.95}70%{transform:scale(1.07);opacity:.15}100%{transform:scale(1.07);opacity:0}}
+@media(prefers-reduced-motion:reduce){.logobtn::before{animation:none}}
+.logobtn img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;border-radius:22px;border:2px solid var(--gold);box-shadow:var(--shadow);background:#07070F}
+.logobtn:active img{transform:scale(.985)}
+.taphint{margin:.65rem 0 0;color:var(--pink);font-weight:800;font-size:.95rem}
+.taphint .pulse{display:inline-block;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.taphint .pulse{animation:none}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.95rem}
+.tile{
+  text-align:left;background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:.85rem .95rem;min-height:126px;display:flex;flex-direction:column;gap:.15rem;
+  box-shadow:0 8px 22px rgba(92,10,46,.07);transition:transform .18s,border-color .18s;
+}
+.tile:hover{transform:translateY(-3px);border-color:var(--blush2)}
+.tile:active{transform:scale(.985)}
+.tile .ic{width:42px;height:42px;border-radius:16px;background:var(--blush);display:grid;place-items:center;margin-bottom:.35rem}
+.tile .ic svg{width:24px;height:24px;stroke:var(--pink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:1.12rem;color:var(--plum);line-height:1.25}
+.tile span{color:var(--muted);font-size:.9rem;line-height:1.32}
+.tile .go{margin-top:auto;color:var(--pink);font-weight:800;font-size:1.05rem}
+.widebtn{
+  width:100%;text-align:left;border:0;border-radius:24px;padding:.95rem 1.15rem;margin-top:.7rem;
+  display:flex;align-items:center;gap:1rem;min-height:76px;color:#FFF6EC;
+  background:linear-gradient(120deg,var(--plum2),var(--pink));box-shadow:var(--shadow);
+}
+@media(prefers-color-scheme:dark){.widebtn{background:linear-gradient(120deg,#8E1247,#C2185B)}}
+.widebtn b{display:block;font-size:1.25rem;line-height:1.3}
+.widebtn span{opacity:.92;font-size:.95rem}
+.widebtn .arrow{margin-left:auto;font-size:1.5rem;flex:none}
+.rowbtn{
+  width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:1rem 1.15rem;margin-top:.8rem;display:flex;align-items:center;gap:1rem;min-height:76px;
+}
+.rowbtn .ic{width:48px;height:48px;border-radius:15px;background:var(--soft);display:grid;place-items:center;flex:none}
+.rowbtn .ic svg{width:26px;height:26px;stroke:var(--pink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rowbtn b{display:block;color:var(--plum);font-size:1.08rem;line-height:1.3}
+.rowbtn span{color:var(--muted);font-size:.93rem}
+.rowbtn .arrow{margin-left:auto;color:var(--pink);font-size:1.4rem;flex:none}
+.privstrip{text-align:center;color:var(--muted);font-size:.9rem;font-weight:700;margin:1rem 0 0}
+
+/* ---------- inner screens ---------- */
+.scrhead{margin:.2rem 0 1.1rem}
+.scrhead h2{font-family:"Noto Sans Malayalam","Playfair Display",serif;color:var(--plum);font-size:clamp(1.65rem,7vw,2.15rem);line-height:1.3;margin:0 0 .3rem}
+.scrhead p{color:var(--muted);margin:0;font-size:1.02rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.1rem;box-shadow:0 8px 22px rgba(92,10,46,.06)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;
+  padding:.8rem 1.4rem;border-radius:999px;border:1px solid transparent;text-decoration:none;
+  background:linear-gradient(135deg,var(--pink),var(--plum2));color:#fff;font-weight:800;font-size:1.02rem;
+  box-shadow:0 12px 26px rgba(194,24,91,.28);transition:transform .18s;
+}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--plum);border-color:var(--gold);box-shadow:none}
+.btn.block{width:100%}
+.btnrow{display:grid;gap:.7rem;margin-top:1rem}
+.list{display:grid;gap:.75rem}
+.listitem{
+  width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:1rem 1.05rem;display:flex;gap:.95rem;align-items:center;min-height:82px;
+  transition:transform .18s,border-color .18s;
+}
+.listitem:hover{transform:translateY(-2px);border-color:var(--blush2)}
+.listitem .ic{width:52px;height:52px;border-radius:16px;background:var(--blush);display:grid;place-items:center;flex:none}
+.listitem .ic svg{width:28px;height:28px;stroke:var(--pink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.listitem b{display:block;color:var(--plum);font-size:1.1rem;line-height:1.3}
+.listitem span{color:var(--muted);font-size:.94rem;line-height:1.4}
+.listitem .arrow{margin-left:auto;color:var(--pink);font-size:1.35rem;flex:none}
+.detailhero{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:1rem;background:radial-gradient(420px 260px at 50% 30%,rgba(233,58,126,.55),transparent 68%),linear-gradient(160deg,#3D0A22,#5C0A2E 58%,#8E1247)}
+.detailhero img{width:100%;aspect-ratio:16/9.7;object-fit:contain;display:block;padding:.4rem .6rem 0}
+.firststep{border:1.5px dashed var(--gold);background:var(--soft);border-radius:20px;padding:1rem 1.1rem;margin-top:.9rem}
+.firststep b{color:var(--pink);display:block;margin-bottom:.2rem}
+.firststep p{margin:0;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.choice{
+  text-align:left;border-radius:24px;padding:1.05rem;min-height:150px;border:1px solid var(--line);
+  background:var(--card);display:flex;flex-direction:column;gap:.3rem;transition:transform .18s;
+}
+.choice:active{transform:scale(.98)}
+.choice.primary{background:linear-gradient(140deg,var(--plum2),var(--pink));color:#FFF6EC;border:0;box-shadow:var(--shadow)}
+.choice b{font-size:1.2rem;line-height:1.3;color:var(--plum)}
+.choice.primary b{color:#fff}
+.choice span{color:var(--muted);font-size:.94rem;line-height:1.45}
+.choice.primary span{color:rgba(255,246,236,.92)}
+.choice .go{margin-top:auto;font-weight:800;color:var(--pink);font-size:1.05rem}
+.choice.primary .go{color:var(--gold2)}
+.seclabel{font-weight:800;color:var(--plum);font-size:1.12rem;margin:1.4rem 0 .25rem}
+.secnote{color:var(--muted);font-size:.93rem;margin:0 0 .8rem}
+.skillgrid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.skill{
+  text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:.95rem;min-height:96px;display:flex;flex-direction:column;gap:.45rem;transition:transform .18s,border-color .18s;
+}
+.skill:hover{transform:translateY(-2px);border-color:var(--blush2)}
+.skill .ic{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--pink);font-size:1rem}
+.skill .ic svg{width:24px;height:24px;stroke:var(--pink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.skill b{color:var(--plum);line-height:1.3}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.9rem}
+.filters label{font-weight:800;color:var(--plum);font-size:.92rem;display:block;margin-bottom:.35rem}
+select,input[type=text],input[type=tel],textarea{
+  width:100%;min-height:54px;padding:.8rem .95rem;border-radius:15px;
+  border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:1rem;
+}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
+.empty{
+  text-align:center;border:1.5px dashed var(--gold);background:var(--soft);
+  border-radius:26px;padding:2rem 1.2rem;
+}
+.empty .bigic{width:74px;height:74px;margin:0 auto .8rem;border-radius:50%;background:var(--blush);display:grid;place-items:center}
+.empty .bigic svg{width:38px;height:38px;stroke:var(--pink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.empty b{display:block;color:var(--plum);font-size:1.2rem;line-height:1.4}
+.empty p{color:var(--muted);margin:.35rem 0 0}
+.quotecard{
+  border-radius:28px;padding:1.6rem 1.3rem;color:#FFF6EC;text-align:center;
+  background:linear-gradient(150deg,var(--plum2),var(--pink));box-shadow:var(--shadow);
+}
+@media(prefers-color-scheme:dark){.quotecard{background:linear-gradient(150deg,#8E1247,#C2185B)}}
+.quotecard .qlabel{letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--gold2)}
+.quotecard blockquote{margin:.8rem 0 .4rem;font-family:"Noto Sans Malayalam","Playfair Display",serif;font-size:clamp(1.35rem,6vw,1.7rem);line-height:1.5;font-weight:800}
+.quotecard .qsub{opacity:.9;margin:0;font-size:.98rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;counter-reset:step}
+.steps li{display:flex;gap:.9rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:.95rem 1.05rem}
+.steps li::before{
+  counter-increment:step;content:counter(step);flex:none;width:40px;height:40px;border-radius:50%;
+  background:var(--blush);color:var(--pink);font-weight:800;display:grid;place-items:center;font-size:1.05rem;
+}
+.steps b{color:var(--plum);display:block;line-height:1.35}
+.steps span{color:var(--muted);font-size:.93rem}
+.promiseitem{display:flex;gap:.95rem;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.05rem}
+.promiseitem .ic{width:50px;height:50px;border-radius:15px;background:var(--soft);display:grid;place-items:center;flex:none}
+.promiseitem .ic svg{width:27px;height:27px;stroke:var(--pink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.promiseitem b{color:var(--plum);display:block;line-height:1.35}
+.promiseitem span{color:var(--muted);font-size:.95rem}
+
+/* ---------- form ---------- */
+.contextbanner{
+  display:none;border:1.5px dashed var(--gold);background:var(--soft);border-radius:18px;
+  padding:.85rem 1rem;margin-bottom:1rem;font-weight:700;color:var(--plum);
+}
+.contextbanner.show{display:block}
+.flabel{display:block;font-weight:800;color:var(--plum);margin:1.05rem 0 .4rem}
+.flabel:first-of-type{margin-top:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.seg button{
+  min-height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);
+  font-weight:800;color:var(--muted);padding:.6rem;
+}
+.seg button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.consent{
+  width:100%;display:flex;gap:.85rem;align-items:center;text-align:left;margin-top:1.15rem;
+  background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:.95rem 1rem;min-height:64px;
+}
+.consent .box{
+  flex:none;width:32px;height:32px;border-radius:10px;border:2px solid var(--gold);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05rem;background:transparent;
+}
+.consent[aria-pressed="true"]{border-color:var(--pink);background:var(--soft)}
+.consent[aria-pressed="true"] .box{background:var(--pink);border-color:var(--pink)}
+.consent b{color:var(--plum);display:block;line-height:1.35}
+.consent span{color:var(--muted);font-size:.9rem}
+.formerror{display:none;background:#FDECEF;border:1px solid #F3B9CF;color:#8E1247;border-radius:15px;padding:.8rem 1rem;margin-top:1rem;font-weight:700}
+@media(prefers-color-scheme:dark){.formerror{background:#3D1228;color:#F7D6E0;border-color:#5A1A38}}
+.formerror.show{display:block}
+.sheetnote{color:var(--muted);font-size:.9rem;margin:.9rem 0 0;text-align:center}
+.summary{
+  white-space:pre-wrap;background:var(--soft);border:1.5px dashed var(--gold);border-radius:20px;
+  padding:1.1rem;font-family:inherit;margin:0;color:var(--ink);line-height:1.65;
+}
+.status{color:var(--pink);font-weight:800;min-height:1.5em;margin:.7rem 0 0;text-align:center}
+
+/* ---------- video opening: dark -> ivory, matching the film ---------- */
+.intro{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;margin:0;padding:0;border:0;border-radius:0;z-index:100;display:none;overflow:hidden;background:#050308;transition:opacity .8s ease}
+.intro.open{display:block}
+.intro.leaving{opacity:0;pointer-events:none}
+.intro-bg{position:absolute;inset:0;background:radial-gradient(720px 520px at 50% 38%,rgba(233,58,126,.34),transparent 64%),radial-gradient(560px 440px at 88% 92%,rgba(198,161,91,.3),transparent 64%),linear-gradient(170deg,#050308,#2A0518 55%,#4A0A2A)}
+.intro.playing .intro-bg{animation:introBg 10s ease forwards}
+@keyframes introBg{
+  0%{filter:brightness(.55) saturate(.8)}
+  28%{filter:brightness(.95) saturate(1.05)}
+  55%{filter:brightness(1.25) saturate(1.1)}
+  78%{filter:brightness(1.9) saturate(.72)}
+  100%{filter:brightness(2.9) saturate(.42)}
+}
+.intro-ivory{position:absolute;inset:0;opacity:0;background:radial-gradient(760px 560px at 50% 30%,#FFFDF8,transparent 68%),linear-gradient(170deg,#FFF6E9,#FBE9EF 58%,#F7D6E0)}
+.intro.playing .intro-ivory{animation:introIvory 10s ease forwards}
+@keyframes introIvory{0%,58%{opacity:0}82%{opacity:.72}100%{opacity:1}}
+/* Full-viewport film on every screen, phones included: edge to edge,
+   no card margin, border or rounding. The girl and logo sit at the
+   centre of the frame, so the centre crop keeps her visible. */
+.intro video{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:50% 50%;display:block;background:#050308}
+.intro-skip{position:absolute;right:1rem;bottom:calc(1.1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:3;min-height:52px;padding:.7rem 1.35rem;border-radius:999px;border:1.5px solid rgba(229,201,140,.9);background:rgba(42,5,24,.62);color:#FFF6EC;font-weight:800;font-size:1rem;backdrop-filter:blur(6px)}
+.intro-skip:active{transform:scale(.97)}
+.intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;display:none;min-height:60px;padding:.9rem 1.8rem;border-radius:999px;border:0;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;font-weight:800;font-size:1.1rem;box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.intro.blocked .intro-play{display:block}
+/* Buffering ring over the poster while the film loads on slow networks;
+   hidden the moment playback starts or the tap-to-play button shows. */
+.intro-loading{position:absolute;left:50%;bottom:calc(16dvh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:3;width:44px;height:44px;margin-left:-22px;border-radius:50%;border:3px solid rgba(229,201,140,.35);border-top-color:#E5C98C;display:none;animation:introSpin .9s linear infinite}
+.intro.loading:not(.blocked) .intro-loading{display:block}
+@keyframes introSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.intro-loading{animation:none}}
+.intro-progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,246,236,.22);z-index:3}
+.intro-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--pink2))}
+/* Closing quote, in the dark blurred bands above and below the film
+   frame so the woman and logo stay clear: പരസ്പരം / ചിറകായി പറക്കാം.
+   Gold serif Malayalam, echoing the WINGS OF WOMEN lettering. It fades
+   in over the last seconds (JS adds .quote-show), top line first. */
+.intro-quote{position:absolute;inset:0;z-index:2;pointer-events:none;margin:0}
+.intro-quote::before,.intro-quote::after{
+  content:"";position:absolute;left:0;right:0;height:36dvh;opacity:0;transition:opacity 1.6s ease;
+}
+.intro-quote::before{top:0;background:linear-gradient(180deg,rgba(10,2,8,.72),rgba(10,2,8,.34) 55%,transparent)}
+.intro-quote::after{bottom:0;background:linear-gradient(0deg,rgba(10,2,8,.78),rgba(10,2,8,.36) 55%,transparent)}
+.intro.quote-show .intro-quote::before,.intro.quote-show .intro-quote::after{opacity:1}
+.intro-quote span{
+  position:absolute;left:0;right:0;text-align:center;padding-inline:1.2rem;
+  font-family:"Noto Serif Malayalam","Playfair Display",serif;font-weight:800;line-height:1.35;
+  background:linear-gradient(180deg,#FFF9EC 8%,#F3DFAE 52%,#D9AE63 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 16px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(233,58,126,.35));
+  opacity:0;transform:translateY(16px) scale(.98);
+  transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.8,.3,1);
+}
+.intro-quote .q-top{top:max(10dvh,calc(env(safe-area-inset-top,0px) + 2.2rem));font-size:clamp(2.1rem,9.5vw,3.6rem);letter-spacing:.01em}
+.intro-quote .q-bottom{bottom:calc(11.5dvh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:clamp(1.75rem,7.8vw,3rem)}
+.intro.quote-show .intro-quote span{opacity:1;transform:none}
+.intro.quote-show .intro-quote .q-bottom{transition-delay:.6s}
+.intro-quote .q-top::after{
+  content:"✦";display:block;margin-top:.35rem;font-size:.85rem;color:#F2A9C4;
+  -webkit-text-fill-color:#F2A9C4;filter:drop-shadow(0 0 10px rgba(233,58,126,.8));
+}
+@media(prefers-reduced-motion:reduce){
+  .intro-quote::before,.intro-quote::after,.intro-quote span{transition:none}
+  .intro-quote span{transform:none}
+}
+.app.site-pop main,.app.site-pop .topbar,.app.site-pop .bottomnav{animation:sitePop .75s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes sitePop{0%{opacity:.25;transform:scale(.94) translateY(22px)}62%{opacity:1;transform:scale(1.018) translateY(-3px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .intro.playing .intro-bg,.intro.playing .intro-ivory{animation:none}
+  .intro-ivory{opacity:1}
+  .app.site-pop main,.app.site-pop .topbar,.app.site-pop .bottomnav{animation:none}
+}
+</style>
+<meta property="og:type" content="website"><meta property="og:title" content="Wings of Women — ഇനി നീ ഒറ്റയ്ക്കല്ല"><meta property="og:description" content="Kanal Koottu — Empower, Encourage, Elevate"><meta property="og:image" content="https://wings-of-women-gqwl3i8sr-shezoneshope-8330.vercel.app/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Wings of Women — ഇനി നീ ഒറ്റയ്ക്കല്ല"><meta name="twitter:description" content="Kanal Koottu — Empower, Encourage, Elevate"><meta name="twitter:image" content="https://wings-of-women-gqwl3i8sr-shezoneshope-8330.vercel.app/assets/og-image.jpg"></head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <button class="iconbtn" id="backBtn" type="button" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>
+    </button>
+    <button class="brandbtn logo-trigger" type="button" aria-label="Wings of Women">
+      <img src="assets/media-93819afebd.jpg" alt="">
+      <span style="min-width:0"><b>Wings of Women</b><span id="screenTitle">കനൽ കൂട്ട്</span></span>
+    </button>
+    <div class="langtog" role="group" aria-label="Language">
+      <button type="button" id="langMl" aria-pressed="true">മല</button>
+      <button type="button" id="langEn" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="mainScroll">
+
+    <!-- HOME -->
+    <section class="screen active" id="scr-home" aria-label="Home">
+      <div class="hero">
+        <p class="eyebrow">Kanal Koottu · കനൽ കൂട്ട്</p>
+        <h1 data-i18n="heroTitle">ഇനി നീ ഒറ്റയ്ക്കല്ല.</h1>
+        <p class="sub" data-i18n="heroSub">സ്നേഹം · കരുതൽ · ധൈര്യം</p>
+        <button class="logobtn logo-trigger" type="button" aria-label="Wings of Women logo">
+          <img src="assets/media-93819afebd.jpg" alt="Wings of Women — a crowned woman with large pink butterfly wings. Empower, Encourage, Elevate.">
+        </button>
+        <p class="taphint"><span class="pulse" aria-hidden="true">✦</span> <span data-i18n="tapLogo">ലോഗോ തൊടൂ, കഥ കാണൂ</span></p>
+      </div>
+
+      <div class="tiles">
+        <button class="tile" type="button" data-go="register" data-mode="join">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7Z"/></svg></span>
+          <b data-i18n="tileJoin">ചേരൂ</b>
+          <span data-i18n="tileJoinSub">സ്നേഹമുള്ള തുടക്കം</span>
+          <span class="go" aria-hidden="true">→</span>
+        </button>
+        <button class="tile" type="button" data-go="community">
+          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.8-5.5 6.5-5.5S14.5 16.5 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.7c2.4.2 4.2 2 5 4.8"/></svg></span>
+          <b data-i18n="tileKoottu">കൂട്ട്</b>
+          <span data-i18n="tileKoottuSub">നിന്റെ ആളുകൾ</span>
+          <span class="go" aria-hidden="true">→</span>
+        </button>
+        <button class="tile" type="button" data-go="workshop">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15Z"/></svg></span>
+          <b>Skill Workshop</b>
+          <span data-i18n="tileSkillSub">പഠിക്കൂ · പഠിപ്പിക്കൂ</span>
+          <span class="go" aria-hidden="true">→</span>
+        </button>
+        <button class="tile" type="button" data-go="programs">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+          <b data-i18n="tileProg">പരിപാടികൾ</b>
+          <span data-i18n="tileProgSub">വരാനിരിക്കുന്നവ</span>
+          <span class="go" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <button class="widebtn" type="button" data-go="learn">
+        <span>
+          <b data-i18n="beStrong">ശക്തിയാകൂ · തയ്യാറാകൂ</b>
+          <span data-i18n="beStrongSub">എന്തിനും തയ്യാറാകാൻ</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="rowbtn" type="button" data-go="promise">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span>
+          <b data-i18n="promiseRow">ഞങ്ങളുടെ വാക്ക്</b>
+          <span data-i18n="promiseRowSub">സ്വകാര്യത, സുരക്ഷ, സമ്മർദ്ദമില്ല</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+
+      <p class="privstrip" data-i18n="privacyStrip">എല്ലാ പ്രായക്കാർക്കും സ്വാഗതം · നിന്റെ വേഗതയിൽ മതി</p>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="screen" id="scr-community" aria-label="Community">
+      <div class="scrhead">
+        <h2 data-i18n="tileKoottu">കൂട്ട്</h2>
+        <p data-i18n="communitySub">മനസ്സിന് അടുത്ത് തോന്നുന്ന വട്ടം തിരഞ്ഞെടുക്കൂ. ഞങ്ങൾ ബന്ധിപ്പിക്കാം.</p>
+      </div>
+      <div class="list" id="circleGrid"></div>
+    </section>
+
+    <!-- CIRCLE DETAIL -->
+    <section class="screen" id="scr-circle" aria-label="Circle">
+      <div id="circleDetail"></div>
+    </section>
+
+    <!-- WORKSHOP -->
+    <section class="screen" id="scr-workshop" aria-label="Skill Workshop">
+      <div class="scrhead">
+        <h2>Skill Workshop</h2>
+        <p data-i18n="workshopSub">നൈപുണ്യമുള്ള ആർക്കും ക്ലാസ് നടത്താം — കൂട്ടത്തിലുള്ളവർക്കും പുറത്തുള്ളവർക്കും.</p>
+      </div>
+      <div class="two">
+        <button class="choice primary" type="button" id="joinClassBtn">
+          <b data-i18n="joinClass">ക്ലാസിൽ ചേരൂ</b>
+          <span data-i18n="joinClassSub">പുതിയൊരു നൈപുണ്യം പഠിക്കൂ</span>
+          <span class="go" aria-hidden="true">→</span>
+        </button>
+        <button class="choice" type="button" id="hostClassBtn">
+          <b data-i18n="hostClass">ക്ലാസ് നടത്തൂ</b>
+          <span data-i18n="hostClassSub">നിനക്കറിയാവുന്നത് മറ്റുള്ളവരെ പഠിപ്പിക്കൂ</span>
+          <span class="go" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <h3 class="seclabel" data-i18n="communitySkills">കൂട്ടത്തിലെ നൈപുണ്യങ്ങൾ</h3>
+      <p class="secnote" data-i18n="skillsNote">ഇഷ്ടമുള്ള വിഷയം തൊടൂ — താൽപ്പര്യം അറിയിക്കാം. ക്ലാസുകൾ ഉറപ്പാകുമ്പോൾ അറിയിക്കും.</p>
+      <div class="skillgrid" id="skillGrid"></div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="screen" id="scr-programs" aria-label="Programs">
+      <div class="scrhead">
+        <h2 data-i18n="tileProg">പരിപാടികൾ</h2>
+        <p data-i18n="programsSub">വരാനിരിക്കുന്ന പരിപാടികൾ ഇവിടെ കാണാം. ജില്ലയും വിഭാഗവും തിരഞ്ഞെടുത്ത് നോക്കൂ.</p>
+      </div>
+      <div class="filters">
+        <div>
+          <label for="distSel" data-i18n="district">ജില്ല</label>
+          <select id="distSel"></select>
+        </div>
+        <div>
+          <label for="catSel" data-i18n="category">വിഭാഗം</label>
+          <select id="catSel"></select>
+        </div>
+      </div>
+      <div class="empty">
+        <div class="bigic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg></div>
+        <b id="programMsg">ഇപ്പോൾ പരിപാടികളൊന്നും പ്രഖ്യാപിച്ചിട്ടില്ല.</b>
+        <p data-i18n="programsEmptySub">ആദ്യ പരിപാടി വരുമ്പോൾ ഇവിടെ കാണാം. അതുവരെ താൽപ്പര്യം അറിയിക്കൂ.</p>
+      </div>
+      <div class="btnrow">
+        <button class="btn block" type="button" id="progInterestBtn" data-i18n="progInterest">താൽപ്പര്യം അറിയിക്കൂ</button>
+        <button class="btn ghost block" type="button" id="progHostBtn" data-i18n="progHost">പരിപാടി നടത്തൂ</button>
+      </div>
+    </section>
+
+    <!-- LEARN / BE STRONG -->
+    <section class="screen" id="scr-learn" aria-label="Be Strong">
+      <div class="scrhead">
+        <h2 data-i18n="beStrong">ശക്തിയാകൂ · തയ്യാറാകൂ</h2>
+        <p data-i18n="learnSub">എന്തിനും തയ്യാറാകാൻ, ദിവസവും ഒരു ചെറിയ ചുവട് മതി.</p>
+      </div>
+      <div class="quotecard">
+        <div class="qlabel" data-i18n="quoteLabel">ഇന്നത്തെ ചിറക് വാക്ക്</div>
+        <blockquote id="quoteText"></blockquote>
+        <p class="qsub" id="quoteSub"></p>
+      </div>
+      <div class="btnrow" style="grid-template-columns:1fr 1fr">
+        <button class="btn" type="button" id="quoteNext" data-i18n="anotherQuote">മറ്റൊരു വാക്ക്</button>
+        <button class="btn ghost" type="button" id="quoteCopy" data-i18n="copyQuote">Copy ചെയ്യൂ</button>
+      </div>
+      <p class="status" id="quoteStatus" role="status"></p>
+      <h3 class="seclabel" data-i18n="dailySteps">ദിവസവും ചെറിയ ചുവടുകൾ</h3>
+      <ol class="steps" id="stepList"></ol>
+      <div class="btnrow">
+        <button class="btn block" type="button" id="learnJoinBtn" data-i18n="learnJoin">കൂട്ടിൽ ചേരൂ</button>
+      </div>
+    </section>
+
+    <!-- PROMISE -->
+    <section class="screen" id="scr-promise" aria-label="Our Promise">
+      <div class="scrhead">
+        <h2 data-i18n="promiseRow">ഞങ്ങളുടെ വാക്ക്</h2>
+        <p data-i18n="promiseSub">സുരക്ഷിതം, സ്വകാര്യം, സ്നേഹം — എപ്പോഴും.</p>
+      </div>
+      <div class="list" id="promiseList"></div>
+      <div class="btnrow">
+        <button class="btn block" type="button" id="promiseJoinBtn" data-i18n="learnJoin">കൂട്ടിൽ ചേരൂ</button>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section class="screen" id="scr-register" aria-label="Register">
+      <div class="scrhead">
+        <h2 id="regTitle">ചേരൂ</h2>
+        <p id="regSub">പേരും ഫോണും മതി തുടങ്ങാൻ.</p>
+      </div>
+      <div class="contextbanner" id="contextBanner"></div>
+      <form id="regForm" novalidate>
+        <label class="flabel" for="fName" data-i18n="regName">നിന്റെ പേര് *</label>
+        <input type="text" id="fName" autocomplete="name" data-i18n-ph="phName" placeholder="പേര് അല്ലെങ്കിൽ വിളിപ്പേര്">
+        <label class="flabel" for="fPhone" data-i18n="regPhone">ഫോൺ നമ്പർ *</label>
+        <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" data-i18n-ph="phPhone" placeholder="WhatsApp നമ്പർ">
+        <label class="flabel" for="fPlace" data-i18n="regPlace">സ്ഥലം / ജില്ല</label>
+        <input type="text" id="fPlace" autocomplete="address-level2" data-i18n-ph="phPlace" placeholder="ഉദാ: കോഴിക്കോട്">
+        <label class="flabel" for="fInterest" data-i18n="regInterest">എന്താണ് വേണ്ടത്?</label>
+        <select id="fInterest"></select>
+        <label class="flabel" for="fSkill" data-i18n="regSkill">നൈപുണ്യം / പരിപാടി</label>
+        <input type="text" id="fSkill" data-i18n-ph="phSkill" placeholder="ഉദാ: തയ്യൽ, പാചകം…">
+        <span class="flabel" data-i18n="regMode">ചേരണോ, നടത്തണോ?</span>
+        <div class="seg" role="group" aria-label="Join or host">
+          <button type="button" id="segJoin" aria-pressed="true" data-i18n="modeJoin">ചേരണം</button>
+          <button type="button" id="segHost" aria-pressed="false" data-i18n="modeHost">നടത്തണം</button>
+        </div>
+        <button class="consent" type="button" id="consentBtn" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span>
+            <b data-i18n="consentTitle">എന്നെ ബന്ധപ്പെടാം</b>
+            <span data-i18n="consentSub">Wings of Women ടീം ഫോണിൽ ബന്ധപ്പെടാൻ സമ്മതിക്കുന്നു.</span>
+          </span>
+        </button>
+        <div class="formerror" id="formError" role="alert"></div>
+        <div class="btnrow">
+          <button class="btn block" type="submit" data-i18n="prepareBtn">രജിസ്ട്രേഷൻ തയ്യാറാക്കൂ</button>
+        </div>
+        <p class="sheetnote" data-i18n="sheetNote">അടുത്ത സ്ക്രീനിൽ വിവരം copy / share ചെയ്യാം. Google Sheet ബന്ധം ഉടൻ വരും.</p>
+      </form>
+    </section>
+
+    <!-- PREPARED -->
+    <section class="screen" id="scr-prepared" aria-label="Registration ready">
+      <div class="scrhead">
+        <h2 id="prepTitle">തയ്യാറായി</h2>
+        <p id="prepNote">ഈ വിവരം copy ചെയ്തോ share ചെയ്തോ അയയ്ക്കൂ. അതാണ് അവസാന ചുവട്.</p>
+      </div>
+      <pre class="summary" id="summaryText"></pre>
+      <div class="btnrow">
+        <button class="btn block" type="button" id="copyBtn" data-i18n="prepCopy">Copy ചെയ്യൂ</button>
+        <button class="btn ghost block" type="button" id="shareBtn" data-i18n="prepShare">Share ചെയ്യൂ</button>
+        <button class="btn ghost block" type="button" id="editBtn" data-i18n="prepEdit">വിവരം തിരുത്തൂ</button>
+        <button class="btn ghost block" type="button" id="prepHomeBtn" data-i18n="prepHome">ഹോമിലേക്ക്</button>
+      </div>
+      <p class="status" id="prepStatus" role="status"></p>
+    </section>
+
+  </main>
+
+  <nav class="bottomnav" aria-label="Main">
+    <button type="button" data-nav="home" aria-current="page">
+      <svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>
+      <span data-i18n="navHome">ഹോം</span>
+    </button>
+    <button type="button" data-nav="community">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.8-5.5 6.5-5.5S14.5 16.5 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.7c2.4.2 4.2 2 5 4.8"/></svg>
+      <span data-i18n="navKoottu">കൂട്ട്</span>
+    </button>
+    <button type="button" data-nav="workshop">
+      <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>
+      <span>Skill</span>
+    </button>
+    <button type="button" data-nav="programs">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <span data-i18n="navProg">പരിപാടി</span>
+    </button>
+    <button type="button" data-nav="register">
+      <svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7Z"/></svg>
+      <span data-i18n="navJoin">ചേരൂ</span>
+    </button>
+  </nav>
+</div>
+
+<!-- VIDEO OPENING: first the film, full-screen; then the webpage.
+     Kept outside the app shell so nothing can clip it into a card. -->
+<div class="intro open" id="intro" role="dialog" aria-modal="true" aria-label="Wings of Women">
+  <div class="intro-bg" aria-hidden="true"></div>
+  <div class="intro-ivory" aria-hidden="true"></div>
+  <video id="introVideo" poster="assets/media-258e2c41bc.jpg" autoplay muted defaultmuted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="Wings of Women — Empower, Encourage, Elevate"></video>
+  <div class="intro-loading" aria-hidden="true"></div>
+  <p class="intro-quote" aria-label="പരസ്പരം ചിറകായി പറക്കാം"><span class="q-top" aria-hidden="true">പരസ്പരം</span><span class="q-bottom" aria-hidden="true">ചിറകായി പറക്കാം</span></p>
+  <button class="intro-play" type="button" id="introPlay">▶ <span data-i18n="playVideo">വീഡിയോ കാണൂ</span></button>
+  <button class="intro-skip" type="button" id="introSkip" data-i18n="skip">കടന്നുപോകൂ →</button>
+  <div class="intro-progress" aria-hidden="true"><i id="introBar"></i></div>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* Registration destination.
+   Google Sheet ID: 1yqcywzzlCClugrYECaDpPP-s6_KWCZXDrGy5weuhQmI ("Girls fly")
+   A static page cannot write to that Sheet securely by itself.
+   To connect: deploy a small endpoint (Google Apps Script web app or Floot)
+   that appends one row to the Sheet, paste its URL below, and submissions
+   will POST JSON {sheetId, timestamp, language, mode, name, phone, place,
+   interest, skillOrProgram, hostOrJoin, consent, context} to it.
+   Until then the form honestly prepares the details for copy / share. */
+var SHEET_ID="1yqcywzzlCClugrYECaDpPP-s6_KWCZXDrGy5weuhQmI";
+var FORM_ENDPOINT="";
+
+var lang="ml";
+var T={
+  heroTitle:{ml:"ഇനി നീ ഒറ്റയ്ക്കല്ല.",en:"You are not alone anymore."},
+  heroSub:{ml:"സ്നേഹം · കരുതൽ · ധൈര്യം",en:"Love · Care · Courage"},
+  tapLogo:{ml:"ലോഗോ തൊടൂ, വീഡിയോ കാണൂ",en:"Tap the logo, watch the video"},
+  tileJoin:{ml:"ചേരൂ",en:"Join"},
+  tileJoinSub:{ml:"സ്നേഹമുള്ള തുടക്കം",en:"A gentle start"},
+  tileKoottu:{ml:"കൂട്ട്",en:"Community"},
+  tileKoottuSub:{ml:"നിന്റെ ആളുകൾ",en:"Find your people"},
+  tileSkillSub:{ml:"പഠിക്കൂ · പഠിപ്പിക്കൂ",en:"Learn · Teach"},
+  tileProg:{ml:"പരിപാടികൾ",en:"Programs"},
+  tileProgSub:{ml:"വരാനിരിക്കുന്നവ",en:"What is coming"},
+  beStrong:{ml:"ശക്തിയാകൂ · തയ്യാറാകൂ",en:"Be Strong · Be Ready"},
+  beStrongSub:{ml:"എന്തിനും തയ്യാറാകാൻ",en:"Ready for anything"},
+  promiseRow:{ml:"ഞങ്ങളുടെ വാക്ക്",en:"Our Promise"},
+  promiseRowSub:{ml:"സ്വകാര്യത, സുരക്ഷ, സമ്മർദ്ദമില്ല",en:"Privacy, safety, no pressure"},
+  privacyStrip:{ml:"എല്ലാ പ്രായക്കാർക്കും സ്വാഗതം · നിന്റെ വേഗതയിൽ മതി",en:"Every age welcome · at your own pace"},
+  communitySub:{ml:"മനസ്സിന് അടുത്ത് തോന്നുന്ന വട്ടം തിരഞ്ഞെടുക്കൂ. ഞങ്ങൾ ബന്ധിപ്പിക്കാം.",en:"Choose the circle that feels close to your heart. We will connect you."},
+  workshopSub:{ml:"നൈപുണ്യമുള്ള ആർക്കും ക്ലാസ് നടത്താം — കൂട്ടത്തിലുള്ളവർക്കും പുറത്തുള്ളവർക്കും.",en:"Anyone with a skill can host a class — inside or outside the community."},
+  joinClass:{ml:"ക്ലാസിൽ ചേരൂ",en:"Join a class"},
+  joinClassSub:{ml:"പുതിയൊരു നൈപുണ്യം പഠിക്കൂ",en:"Learn a new skill"},
+  hostClass:{ml:"ക്ലാസ് നടത്തൂ",en:"Host a class"},
+  hostClassSub:{ml:"നിനക്കറിയാവുന്നത് മറ്റുള്ളവരെ പഠിപ്പിക്കൂ",en:"Teach others what you know"},
+  communitySkills:{ml:"കൂട്ടത്തിലെ നൈപുണ്യങ്ങൾ",en:"Community skills"},
+  skillsNote:{ml:"ഇഷ്ടമുള്ള വിഷയം തൊടൂ — താൽപ്പര്യം അറിയിക്കാം. ക്ലാസുകൾ ഉറപ്പാകുമ്പോൾ അറിയിക്കും.",en:"Tap a topic to register interest. We will tell you when classes are confirmed."},
+  programsSub:{ml:"വരാനിരിക്കുന്ന പരിപാടികൾ ഇവിടെ കാണാം. ജില്ലയും വിഭാഗവും തിരഞ്ഞെടുത്ത് നോക്കൂ.",en:"Upcoming programs will appear here. Check by district and category."},
+  district:{ml:"ജില്ല",en:"District"},
+  category:{ml:"വിഭാഗം",en:"Category"},
+  programsEmptySub:{ml:"ആദ്യ പരിപാടി വരുമ്പോൾ ഇവിടെ കാണാം. അതുവരെ താൽപ്പര്യം അറിയിക്കൂ.",en:"The first program will appear here. Until then, register your interest."},
+  progInterest:{ml:"താൽപ്പര്യം അറിയിക്കൂ",en:"Register interest"},
+  progHost:{ml:"പരിപാടി നടത്തൂ",en:"Host a program"},
+  learnSub:{ml:"എന്തിനും തയ്യാറാകാൻ, ദിവസവും ഒരു ചെറിയ ചുവട് മതി.",en:"To be ready for anything, one small step a day is enough."},
+  quoteLabel:{ml:"ഇന്നത്തെ ചിറക് വാക്ക്",en:"Today's wing note"},
+  anotherQuote:{ml:"മറ്റൊരു വാക്ക്",en:"Another note"},
+  copyQuote:{ml:"Copy ചെയ്യൂ",en:"Copy"},
+  dailySteps:{ml:"ദിവസവും ചെറിയ ചുവടുകൾ",en:"Small daily steps"},
+  learnJoin:{ml:"കൂട്ടിൽ ചേരൂ",en:"Join the koottu"},
+  promiseSub:{ml:"സുരക്ഷിതം, സ്വകാര്യം, സ്നേഹം — എപ്പോഴും.",en:"Safe, private, and gentle — always."},
+  regName:{ml:"നിന്റെ പേര് *",en:"Your name *"},
+  regPhone:{ml:"ഫോൺ നമ്പർ *",en:"Phone number *"},
+  regPlace:{ml:"സ്ഥലം / ജില്ല",en:"Place / district"},
+  regInterest:{ml:"എന്താണ് വേണ്ടത്?",en:"What do you need?"},
+  regSkill:{ml:"നൈപുണ്യം / പരിപാടി",en:"Skill / program"},
+  regMode:{ml:"ചേരണോ, നടത്തണോ?",en:"Join or host?"},
+  modeJoin:{ml:"ചേരണം",en:"I want to join"},
+  modeHost:{ml:"നടത്തണം",en:"I want to host"},
+  consentTitle:{ml:"എന്നെ ബന്ധപ്പെടാം",en:"You may contact me"},
+  consentSub:{ml:"Wings of Women ടീം ഫോണിൽ ബന്ധപ്പെടാൻ സമ്മതിക്കുന്നു.",en:"I agree that the Wings of Women team may contact me by phone."},
+  prepareBtn:{ml:"രജിസ്ട്രേഷൻ തയ്യാറാക്കൂ",en:"Prepare registration"},
+  sheetNote:{ml:"അടുത്ത സ്ക്രീനിൽ വിവരം copy / share ചെയ്യാം. Google Sheet ബന്ധം ഉടൻ വരും.",en:"On the next screen you can copy / share your details. The Google Sheet link is coming soon."},
+  prepCopy:{ml:"Copy ചെയ്യൂ",en:"Copy details"},
+  prepShare:{ml:"Share ചെയ്യൂ",en:"Share details"},
+  prepEdit:{ml:"വിവരം തിരുത്തൂ",en:"Edit details"},
+  prepHome:{ml:"ഹോമിലേക്ക്",en:"Back to home"},
+  navHome:{ml:"ഹോം",en:"Home"},
+  navKoottu:{ml:"കൂട്ട്",en:"Koottu"},
+  navProg:{ml:"പരിപാടി",en:"Programs"},
+  navJoin:{ml:"ചേരൂ",en:"Join"},
+  skip:{ml:"കടന്നുപോകൂ →",en:"Skip →"},
+  playVideo:{ml:"വീഡിയോ കാണൂ",en:"Watch the video"},
+  phName:{ml:"പേര് അല്ലെങ്കിൽ വിളിപ്പേര്",en:"Name or nickname"},
+  phPhone:{ml:"WhatsApp നമ്പർ",en:"WhatsApp number"},
+  phPlace:{ml:"ഉദാ: കോഴിക്കോട്",en:"e.g. Kozhikode"},
+  phSkill:{ml:"ഉദാ: തയ്യൽ, പാചകം…",en:"e.g. stitching, cooking…"}
+};
+var TITLES={
+  home:{ml:"കനൽ കൂട്ട്",en:"Kanal Koottu"},
+  community:{ml:"കൂട്ട്",en:"Community"},
+  circle:{ml:"കൂട്ട്",en:"Community"},
+  workshop:{ml:"Skill Workshop",en:"Skill Workshop"},
+  programs:{ml:"പരിപാടികൾ",en:"Programs"},
+  learn:{ml:"ശക്തിയാകൂ",en:"Be Strong"},
+  promise:{ml:"ഞങ്ങളുടെ വാക്ക്",en:"Our Promise"},
+  register:{ml:"രജിസ്ട്രേഷൻ",en:"Registration"},
+  prepared:{ml:"തയ്യാറായി",en:"Ready"}
+};
+function t(key){return T[key][lang]}
+
+/* ---------- navigation ---------- */
+var stack=["home"], current="home";
+var NAVMAP={home:"home",community:"community",circle:"community",workshop:"workshop",programs:"programs",learn:"home",promise:"home",register:"register",prepared:"register"};
+function renderScreen(id){
+  current=id;
+  $$(".screen").forEach(function(s){s.classList.toggle("active",s.id==="scr-"+id)});
+  $("#screenTitle").textContent=TITLES[id][lang];
+  var atHome=stack.length<=1;
+  $("#backBtn").innerHTML=atHome
+    ?'<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>'
+    :'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+  $("#backBtn").setAttribute("aria-label",atHome?(lang==="ml"?"ഹോം":"Home"):(lang==="ml"?"തിരികെ":"Back"));
+  $$(".bottomnav button").forEach(function(b){
+    if(b.dataset.nav===NAVMAP[id])b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  $("#mainScroll").scrollTop=0;
+}
+function go(id){if(id!==current){stack.push(id);renderScreen(id)}else{$("#mainScroll").scrollTop=0}}
+function navGo(id){stack=id==="home"?["home"]:["home",id];renderScreen(id)}
+function goBack(){if(stack.length>1){stack.pop();renderScreen(stack[stack.length-1])}else navGo("home")}
+$("#backBtn").addEventListener("click",goBack);
+$$(".bottomnav button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(b.dataset.nav==="register")openRegister({mode:"join"},true);
+    else navGo(b.dataset.nav);
+  });
+});
+$$("[data-go]").forEach(function(el){
+  el.addEventListener("click",function(){
+    if(el.dataset.go==="register")openRegister({mode:el.dataset.mode||"join"});
+    else go(el.dataset.go);
+  });
+});
+
+/* ---------- data ---------- */
+var ICONS={
+  chai:'<svg viewBox="0 0 24 24"><path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-5Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M7 6c0-1 .8-1 .8-2M11 6c0-1 .8-1 .8-2"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7Z"/></svg>',
+  chart:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 21c-5-3-8-6.5-8-11V5l8-2 8 2v5c0 4.5-3 8-8 11Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  pen:'<svg viewBox="0 0 24 24"><path d="M12 19l7-7a4.2 4.2 0 1 0-6-6l-7 7-1 7 7-1Z"/><path d="m14 8 2 2"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>',
+  scissors:'<svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 9.5 20 19M8.5 14.5 20 5"/></svg>',
+  pot:'<svg viewBox="0 0 24 24"><path d="M4 11h16v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-3Z"/><path d="M2.5 11h19M9 7c0-1.2 1-1.3 1-2.5M14 7c0-1.2 1-1.3 1-2.5"/></svg>',
+  phone:'<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+  flower:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M12 3a3 3 0 0 1 3 3c0 2-1.3 3.4-3 3.4S9 8 9 6a3 3 0 0 1 3-3ZM12 21a3 3 0 0 1-3-3c0-2 1.3-3.4 3-3.4s3 1.4 3 3.4a3 3 0 0 1-3 3ZM3 12a3 3 0 0 1 3-3c2 0 3.4 1.3 3.4 3S8 15.4 6 15.4A3 3 0 0 1 3 12ZM21 12a3 3 0 0 1-3 3c-2 0-3.4-1.3-3.4-3s1.4-3.4 3.4-3.4A3 3 0 0 1 21 12Z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
+  music:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
+  pause:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7M14 8.5v7"/></svg>',
+  door:'<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
+};
+var circles=[
+ {id:"chai",icon:"chai",ml:"രാവിലെ ചായ കൂട്ട്",en:"Morning Chai Koottu",
+  dml:"സന്തോഷമുള്ള ദിവസേന ചാറ്റുകൾ — ശുഭദിനവും ചെറിയ സന്തോഷങ്ങളും.",den:"Light, happy daily chats — good mornings and small joys.",
+  fml:"ഒരിക്കൽ “ശുഭദിനം” പറയൂ. അത്ര മതി.",fen:"Just say “good morning” once. That is enough."},
+ {id:"amma",icon:"heart",ml:"അമ്മ വട്ടം",en:"Amma Circle",
+  dml:"അമ്മമാർക്കും മുത്തശ്ശിമാർക്കും — അറിവും ആശങ്കയും വിശ്രമവും പങ്കിടാൻ.",den:"For mothers and grandmothers — wisdom, worries and rest, shared.",
+  fml:"അമ്മ പഠിപ്പിച്ച ഒരു കാര്യം പങ്കിടൂ.",fen:"Share one thing your amma taught you."},
+ {id:"dream",icon:"chart",ml:"സ്വപ്നവും ജോലിയും",en:"Dream & Work Circle",
+  dml:"ജോലി, ബിസിനസ്, പഠനം, പണം — സഹോദരിമാർ പരസ്പരം സഹായിക്കുന്നു.",den:"Jobs, business, studies and money — sisters helping sisters grow.",
+  fml:"ഒരു സ്വപ്നം പറയൂ, എത്ര ചെറുതായാലും.",fen:"Tell us one dream, however small it feels."},
+ {id:"heal",icon:"shield",ml:"സാന്ത്വന വട്ടം",en:"Healing Hearts",
+  dml:"ഭാരമുള്ള ദിവസങ്ങൾക്ക് ശാന്തമായ ഇടം — ആദ്യം കേൾക്കും, ഉപദേശം ചോദിച്ചാൽ മാത്രം.",den:"A quiet space for heavy days — listening first, advice only if asked.",
+  fml:"വായിച്ച് വിശ്രമിക്കാം. സംസാരിക്കണമെന്നില്ല.",fen:"You may simply read and rest. No need to speak."},
+ {id:"create",icon:"pen",ml:"സൃഷ്ടി ചിറകുകൾ",en:"Creative Wings",
+  dml:"പാട്ട്, എഴുത്ത്, തയ്യൽ, പാചകം, കല — നിന്റെ കൈകളും മനസ്സും ഉണ്ടാക്കുന്നത് ആഘോഷിക്കാൻ.",den:"Songs, writing, stitching, cooking, art — celebrating what you make.",
+  fml:"നീ ഉണ്ടാക്കിയ ഒന്നിന്റെ ഫോട്ടോ പങ്കിടൂ.",fen:"Share one photo of something you made."},
+ {id:"village",icon:"home",ml:"നാട്ടിലെ ചേച്ചിമാർ",en:"Village Sisters",
+  dml:"ഗ്രാമങ്ങളിലും ചെറുപട്ടണങ്ങളിലുമുള്ള സ്ത്രീകൾക്ക് — വീട്ടുവാതിൽക്കൽ എത്തുന്ന സൗഹൃദം.",den:"For women in villages and small towns — friendship that reaches your doorstep.",
+  fml:"നിന്റെ സ്ഥലം പറയൂ, അടുത്തുള്ള സഹോദരിമാരെ കണ്ടെത്താം.",fen:"Tell us your place, and we will find sisters near you."}
+];
+var skills=[
+ {id:"stitching",icon:"scissors",ml:"തയ്യൽ",en:"Stitching"},
+ {id:"cooking",icon:"pot",ml:"പാചകം",en:"Cooking"},
+ {id:"digital",icon:"phone",ml:"ഫോൺ / കമ്പ്യൂട്ടർ",en:"Phone / Computer"},
+ {id:"english",icon:"aa",ml:"ഇംഗ്ലീഷ്",en:"English"},
+ {id:"craft",icon:"flower",ml:"കൈത്തൊഴിൽ",en:"Handicraft"},
+ {id:"business",icon:"chart",ml:"ബിസിനസ്",en:"Business"},
+ {id:"health",icon:"plus",ml:"ആരോഗ്യം",en:"Health"},
+ {id:"arts",icon:"music",ml:"സംഗീതം / കല",en:"Music / Art"}
+];
+var quotes=[
+ {ml:"ഒരാൾ മറ്റൊരാളുടെ ചിറകായി മാറുക.",en:"Become the wing of another."},
+ {ml:"നീ ഒറ്റയ്ക്കല്ല. നിന്റെ കൈ പിടിക്കാൻ ഇവിടെ കൈകളുണ്ട്.",en:"You are not alone. There are hands here to hold yours."},
+ {ml:"ചിറകുകൾ ഒറ്റ ദിവസം കൊണ്ട് വിരിയില്ല. സാവധാനം പറക്കുന്നതും പറക്കലാണ്.",en:"Wings do not open in a day. Flying slowly is still flying."},
+ {ml:"ശക്തിയാകൂ. എന്തിനും തയ്യാറാകൂ. നിനക്ക് കഴിയും.",en:"Be strong. Be ready for anything. You can do it."},
+ {ml:"നിന്റെ സ്വപ്നത്തിന് പ്രായമില്ല. തുടങ്ങാൻ ഇന്നും നല്ല ദിവസമാണ്.",en:"Your dream has no age limit. Today is a good day to begin."},
+ {ml:"ക്ഷീണിച്ച ദിവസങ്ങളിൽ വിശ്രമിക്കൂ. കൂട്ട് ഇവിടെത്തന്നെ ഉണ്ടാകും.",en:"Rest on tired days. The koottu will still be here."},
+ {ml:"ഒരു സ്ത്രീ ഉയരുമ്പോൾ, ഒരു കൂട്ടം മുഴുവൻ ഉയരുന്നു.",en:"When one woman rises, a whole circle rises with her."}
+];
+var steps=[
+ {ml:"ഒരു നല്ല വാക്ക്",en:"One kind word",dml:"ഇന്ന് ഒരു സഹോദരിയെ പ്രോത്സാഹിപ്പിക്കൂ.",den:"Encourage one sister today."},
+ {ml:"ഒരു ചെറിയ പഠനം",en:"One small learning",dml:"പത്ത് മിനിറ്റ് പുതിയതെന്തെങ്കിലും പഠിക്കൂ.",den:"Learn something new for ten minutes."},
+ {ml:"ഒരു ചുവട് സ്വപ്നത്തിലേക്ക്",en:"One step to your dream",dml:"ഏറ്റവും ചെറിയ ചുവടും മുന്നോട്ടാണ്.",den:"Even the smallest step is forward."}
+];
+var promises=[
+ {icon:"shield",ml:"ഇവിടെ പറയുന്നത് ഇവിടെത്തന്നെ",en:"What is shared here, stays here",dml:"സ്ക്രീൻഷോട്ടില്ല, ഗോസിപ്പില്ല.",den:"No screenshots, no gossip."},
+ {icon:"user",ml:"നീ തിരഞ്ഞെടുക്കുന്ന പേര് മതി",en:"Your chosen name is enough",dml:"യഥാർത്ഥ പേരോ വിളിപ്പേരോ — നിന്റെ ഇഷ്ടം.",den:"Real name or nickname — your choice."},
+ {icon:"pause",ml:"സംസാരിക്കാൻ സമ്മർദ്ദമില്ല",en:"No pressure to speak",dml:"ശാന്തമായി കേൾക്കുന്നതും പങ്കെടുക്കലാണ്.",den:"Listening quietly is also taking part."},
+ {icon:"heart",ml:"വിധിയില്ല, താരതമ്യമില്ല",en:"No judgement, no comparison",dml:"നീ ഉള്ളതുപോലെ തന്നെ ഇവിടെ സ്ഥാനമുണ്ട്.",den:"You belong here exactly as you are."},
+ {icon:"door",ml:"എപ്പോൾ വേണമെങ്കിലും വിശ്രമിക്കാം",en:"Pause or leave anytime",dml:"ചോദ്യങ്ങളില്ല, കുറ്റബോധമില്ല. വാതിൽ തുറന്നിരിക്കും.",den:"No questions, no guilt. The door stays open."}
+];
+var districts=[
+ ["all","എല്ലാ ജില്ലകളും","All districts"],["tvm","തിരുവനന്തപുരം","Thiruvananthapuram"],["klm","കൊല്ലം","Kollam"],
+ ["pta","പത്തനംതിട്ട","Pathanamthitta"],["alp","ആലപ്പുഴ","Alappuzha"],["ktm","കോട്ടയം","Kottayam"],
+ ["idk","ഇടുക്കി","Idukki"],["ekm","എറണാകുളം","Ernakulam"],["tsr","തൃശൂർ","Thrissur"],
+ ["pkd","പാലക്കാട്","Palakkad"],["mlp","മലപ്പുറം","Malappuram"],["kkd","കോഴിക്കോട്","Kozhikode"],
+ ["wyd","വയനാട്","Wayanad"],["knr","കണ്ണൂർ","Kannur"],["ksd","കാസർകോട്","Kasaragod"]
+];
+var categories=[
+ ["all","എല്ലാ വിഭാഗങ്ങളും","All categories"],["workshop","Skill Workshop","Skill Workshop"],
+ ["program","പരിപാടി","Program"],["community","കൂട്ട്","Community"],["learn","പഠനം","Learning"]
+];
+var interests=[
+ ["friendship","സൗഹൃദം / കൂട്ട്","Friendship / community"],
+ ["support","മനസ്സിന് തുണ","Emotional support"],
+ ["learn","നൈപുണ്യം പഠിക്കണം","Learn a skill"],
+ ["host","ക്ലാസ് / പരിപാടി നടത്തണം","Host a class / program"],
+ ["program","പരിപാടികളിൽ ചേരണം","Join programs"],
+ ["business","ജോലി / ബിസിനസ് സഹായം","Work / business help"],
+ ["other","മറ്റെന്തെങ്കിലും","Something else"]
+];
+
+/* ---------- renders ---------- */
+var selectedCircle=circles[0];
+function renderCircles(){
+  $("#circleGrid").innerHTML=circles.map(function(c){
+    return '<button type="button" class="listitem" data-circle="'+c.id+'">'+
+      '<span class="ic">'+ICONS[c.icon]+'</span>'+
+      '<span><b>'+c[lang]+'</b><span>'+(lang==="ml"?c.dml:c.den)+'</span></span>'+
+      '<span class="arrow" aria-hidden="true">→</span></button>';
+  }).join("");
+  $$("[data-circle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      selectedCircle=circles.filter(function(c){return c.id===b.dataset.circle})[0];
+      renderCircleDetail();go("circle");
+    });
+  });
+}
+function renderCircleDetail(){
+  var c=selectedCircle;
+  $("#circleDetail").innerHTML=
+    '<div class="detailhero"><img src="assets/media-5906d5e367.png" alt="The crowned woman from the Wings of Women logo, arms open with large pink butterfly wings"></div>'+
+    '<div class="scrhead" style="margin-bottom:.4rem"><h2>'+c[lang]+'</h2><p>'+(lang==="ml"?c.dml:c.den)+'</p></div>'+
+    '<div class="firststep"><b>'+(lang==="ml"?"നിന്റെ ആദ്യ ചുവട്":"Your gentle first step")+'</b><p>'+(lang==="ml"?c.fml:c.fen)+'</p></div>'+
+    '<div class="btnrow"><button class="btn block" type="button" id="circleJoinBtn">'+
+      (lang==="ml"?"ഈ വട്ടത്തിൽ ചേരൂ":"Join this circle")+'</button></div>';
+  $("#circleJoinBtn").addEventListener("click",function(){
+    openRegister({mode:"circle",context:c[lang],skill:c.en,interest:"friendship",hostOrJoin:"join"});
+  });
+}
+function renderSkills(){
+  $("#skillGrid").innerHTML=skills.map(function(s){
+    var ic=s.icon==="aa"?"Aa":ICONS[s.icon];
+    return '<button type="button" class="skill" data-skill="'+s.id+'">'+
+      '<span class="ic">'+ic+'</span><b>'+s[lang]+'</b></button>';
+  }).join("");
+  $$("[data-skill]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var s=skills.filter(function(x){return x.id===b.dataset.skill})[0];
+      openRegister({mode:"interest",context:s[lang],skill:s.en,interest:"learn",hostOrJoin:"join"});
+    });
+  });
+}
+var quoteIdx=0;
+function renderQuote(){
+  var q=quotes[quoteIdx];
+  $("#quoteText").textContent=lang==="ml"?q.ml:q.en;
+  $("#quoteSub").textContent=lang==="ml"?q.en:q.ml;
+}
+function renderSteps(){
+  $("#stepList").innerHTML=steps.map(function(s){
+    return "<li><div><b>"+s[lang]+"</b><span>"+(lang==="ml"?s.dml:s.den)+"</span></div></li>";
+  }).join("");
+}
+function renderPromises(){
+  $("#promiseList").innerHTML=promises.map(function(p){
+    return '<div class="promiseitem"><span class="ic">'+ICONS[p.icon]+'</span>'+
+      '<span><b>'+p[lang]+'</b><span>'+(lang==="ml"?p.dml:p.den)+'</span></span></div>';
+  }).join("");
+}
+function fillSelect(sel,rows,keep){
+  var cur=keep?sel.value:"";
+  sel.innerHTML=rows.map(function(r){
+    return '<option value="'+r[0]+'">'+(lang==="ml"?r[1]:r[2])+'</option>';
+  }).join("");
+  if(cur&&rows.some(function(r){return r[0]===cur}))sel.value=cur;
+}
+function labelOf(rows,val){
+  var r=rows.filter(function(x){return x[0]===val})[0];
+  return r?(lang==="ml"?r[1]:r[2]):val;
+}
+function renderProgramMsg(){
+  var d=$("#distSel").value,c=$("#catSel").value;
+  var parts=[];
+  if(d&&d!=="all")parts.push(labelOf(districts,d));
+  if(c&&c!=="all")parts.push(labelOf(categories,c));
+  var base=lang==="ml"?"ഇപ്പോൾ പരിപാടികളൊന്നും പ്രഖ്യാപിച്ചിട്ടില്ല.":"No programs announced yet.";
+  $("#programMsg").textContent=parts.length?parts.join(" · ")+" — "+base:base;
+}
+$("#distSel").addEventListener("change",renderProgramMsg);
+$("#catSel").addEventListener("change",renderProgramMsg);
+
+/* ---------- register ---------- */
+var regState={mode:"join",context:"",hostOrJoin:"join",consent:false};
+var REGHEAD={
+  join:{ml:["ചേരൂ","പേരും ഫോണും മതി തുടങ്ങാൻ."],en:["Join","Your name and phone are enough to begin."]},
+  host:{ml:["ക്ലാസ് നടത്തൂ","നിന്റെ നൈപുണ്യം മറ്റുള്ളവർക്ക് ചിറകാകട്ടെ."],en:["Host a class","Let your skill become another woman's wing."]},
+  interest:{ml:["താൽപ്പര്യം അറിയിക്കൂ","ക്ലാസ് ഉറപ്പാകുമ്പോൾ ഞങ്ങൾ അറിയിക്കും."],en:["Register interest","We will tell you when the class is confirmed."]},
+  program:{ml:["പരിപാടി","താൽപ്പര്യം അറിയിക്കൂ, അല്ലെങ്കിൽ പരിപാടി നടത്തൂ."],en:["Program","Register interest, or host a program."]},
+  circle:{ml:["വട്ടത്തിൽ ചേരൂ","പേരും ഫോണും മതി തുടങ്ങാൻ."],en:["Join the circle","Your name and phone are enough to begin."]}
+};
+function renderRegHead(){
+  var h=REGHEAD[regState.mode]||REGHEAD.join;
+  $("#regTitle").textContent=h[lang][0];
+  $("#regSub").textContent=h[lang][1];
+  var banner=$("#contextBanner");
+  if(regState.context){
+    banner.textContent=(lang==="ml"?"തിരഞ്ഞെടുത്തത്: ":"You chose: ")+regState.context;
+    banner.classList.add("show");
+  }else banner.classList.remove("show");
+}
+function setHostOrJoin(v){
+  regState.hostOrJoin=v;
+  $("#segJoin").setAttribute("aria-pressed",v==="join"?"true":"false");
+  $("#segHost").setAttribute("aria-pressed",v==="host"?"true":"false");
+}
+$("#segJoin").addEventListener("click",function(){setHostOrJoin("join")});
+$("#segHost").addEventListener("click",function(){setHostOrJoin("host")});
+$("#consentBtn").addEventListener("click",function(){
+  regState.consent=!regState.consent;
+  this.setAttribute("aria-pressed",regState.consent?"true":"false");
+  this.querySelector(".box").textContent=regState.consent?"✓":"";
+  $("#formError").classList.remove("show");
+});
+function openRegister(opts,viaNav){
+  opts=opts||{};
+  regState.mode=opts.mode||"join";
+  regState.context=opts.context||"";
+  if(opts.skill!==undefined)$("#fSkill").value=opts.skill;
+  if(opts.interest)$("#fInterest").value=opts.interest;
+  setHostOrJoin(opts.hostOrJoin||(regState.mode==="host"?"host":"join"));
+  $("#formError").classList.remove("show");
+  renderRegHead();
+  if(viaNav)navGo("register");else go("register");
+}
+$("#joinClassBtn").addEventListener("click",function(){openRegister({mode:"interest",interest:"learn",hostOrJoin:"join"})});
+$("#hostClassBtn").addEventListener("click",function(){openRegister({mode:"host",interest:"host",hostOrJoin:"host"})});
+function programContext(){
+  var parts=[];
+  if($("#distSel").value!=="all")parts.push(labelOf(districts,$("#distSel").value));
+  if($("#catSel").value!=="all")parts.push(labelOf(categories,$("#catSel").value));
+  return parts.join(" · ");
+}
+$("#progInterestBtn").addEventListener("click",function(){
+  openRegister({mode:"program",context:programContext(),interest:"program",hostOrJoin:"join"});
+});
+$("#progHostBtn").addEventListener("click",function(){
+  openRegister({mode:"program",context:programContext(),interest:"host",hostOrJoin:"host"});
+});
+$("#learnJoinBtn").addEventListener("click",function(){openRegister({mode:"join"})});
+$("#promiseJoinBtn").addEventListener("click",function(){openRegister({mode:"join"})});
+
+var lastPayload=null,lastSent=false;
+function summaryText(p){
+  var L=lang==="ml"
+    ?{head:"Wings of Women — രജിസ്ട്രേഷൻ",name:"പേര്",phone:"ഫോൺ",place:"സ്ഥലം",interest:"വേണ്ടത്",skill:"നൈപുണ്യം / പരിപാടി",mode:"ചേരണം / നടത്തണം",join:"ചേരണം",host:"നടത്തണം",ctx:"തിരഞ്ഞെടുത്തത്",consent:"ബന്ധപ്പെടാൻ സമ്മതം: ഉണ്ട്"}
+    :{head:"Wings of Women — Registration",name:"Name",phone:"Phone",place:"Place",interest:"Needs",skill:"Skill / program",mode:"Join / host",join:"Join",host:"Host",ctx:"Chose",consent:"Consent to contact: Yes"};
+  var lines=[L.head,"ഇനി നീ ഒറ്റയ്ക്കല്ല","",L.name+": "+p.name,L.phone+": "+p.phone];
+  if(p.place)lines.push(L.place+": "+p.place);
+  lines.push(L.interest+": "+labelOf(interests,p.interest));
+  if(p.skillOrProgram)lines.push(L.skill+": "+p.skillOrProgram);
+  if(p.context)lines.push(L.ctx+": "+p.context);
+  lines.push(L.mode+": "+(p.hostOrJoin==="host"?L.host:L.join));
+  lines.push(L.consent);
+  return lines.join("\n");
+}
+function renderPrepared(){
+  if(!lastPayload)return;
+  $("#prepTitle").textContent=lastSent
+    ?(lang==="ml"?"അയച്ചു, നന്ദി":"Sent, thank you")
+    :(lang==="ml"?"തയ്യാറായി":"Ready to send");
+  $("#prepNote").textContent=lastSent
+    ?(lang==="ml"?"നിന്റെ വിവരം Wings of Women ടീമിന് എത്തി. ഉടൻ ബന്ധപ്പെടും.":"Your details reached the Wings of Women team. We will contact you soon.")
+    :(lang==="ml"?"ഈ വിവരം copy ചെയ്തോ share ചെയ്തോ അയയ്ക്കൂ. അതാണ് അവസാന ചുവട്.":"Copy or share these details to send them. That is the final step.");
+  $("#summaryText").textContent=summaryText(lastPayload);
+}
+$("#regForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#fName").value.trim(),phone=$("#fPhone").value.trim();
+  var digits=phone.replace(/\D/g,"");
+  var err="";
+  if(!name)err=lang==="ml"?"ദയവായി നിന്റെ പേര് എഴുതൂ.":"Please write your name.";
+  else if(digits.length<10)err=lang==="ml"?"ശരിയായ ഫോൺ നമ്പർ എഴുതൂ.":"Please write a valid phone number.";
+  else if(!regState.consent)err=lang==="ml"?"ബന്ധപ്പെടാൻ സമ്മതം തൊടൂ.":"Please tap the consent to be contacted.";
+  if(err){
+    var box=$("#formError");box.textContent=err;box.classList.add("show");
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  lastPayload={
+    sheetId:SHEET_ID,timestamp:new Date().toISOString(),language:lang,
+    mode:regState.mode,context:regState.context,name:name,phone:phone,
+    place:$("#fPlace").value.trim(),interest:$("#fInterest").value,
+    skillOrProgram:$("#fSkill").value.trim(),hostOrJoin:regState.hostOrJoin,consent:true
+  };
+  lastSent=false;
+  function done(){renderPrepared();$("#prepStatus").textContent="";go("prepared")}
+  if(FORM_ENDPOINT){
+    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lastPayload)})
+      .then(function(r){lastSent=r.ok;done()})
+      .catch(function(){lastSent=false;done()});
+  }else done();
+});
+function copyText(text,statusEl,okMsg){
+  function done(){statusEl.textContent=okMsg}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}
+    catch(e){statusEl.textContent=lang==="ml"?"Copy നടന്നില്ല — വാചകം long-press ചെയ്ത് copy ചെയ്യൂ.":"Copy did not work — long-press the text to copy it."}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done,fallback);
+  else fallback();
+}
+$("#copyBtn").addEventListener("click",function(){
+  if(lastPayload)copyText(summaryText(lastPayload),$("#prepStatus"),
+    lang==="ml"?"Copy ചെയ്തു. ഇനി paste ചെയ്ത് അയയ്ക്കൂ.":"Copied. Now paste and send it.");
+});
+$("#shareBtn").addEventListener("click",function(){
+  if(!lastPayload)return;
+  var text=summaryText(lastPayload);
+  if(navigator.share){
+    navigator.share({title:"Wings of Women",text:text}).catch(function(){});
+  }else{
+    copyText(text,$("#prepStatus"),
+      lang==="ml"?"Share ഇവിടെ ഇല്ല — copy ചെയ്തു, paste ചെയ്ത് അയയ്ക്കൂ.":"Share is not available here — copied instead, paste and send.");
+  }
+});
+$("#editBtn").addEventListener("click",goBack);
+$("#prepHomeBtn").addEventListener("click",function(){navGo("home")});
+
+/* ---------- learn ---------- */
+$("#quoteNext").addEventListener("click",function(){
+  var n;do{n=Math.floor(Math.random()*quotes.length)}while(n===quoteIdx);
+  quoteIdx=n;renderQuote();$("#quoteStatus").textContent="";
+});
+$("#quoteCopy").addEventListener("click",function(){
+  var q=quotes[quoteIdx];
+  copyText(q.ml+"\n"+q.en+"\n— Wings of Women · ഇനി നീ ഒറ്റയ്ക്കല്ല",$("#quoteStatus"),
+    lang==="ml"?"Copy ചെയ്തു. ആവശ്യമുള്ള ഒരു സഹോദരിക്ക് അയയ്ക്കൂ.":"Copied. Send it to a sister who needs it.");
+});
+
+/* ---------- language ---------- */
+function applyLang(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  $("#langMl").setAttribute("aria-pressed",lang==="ml"?"true":"false");
+  $("#langEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
+  $$("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  $$("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.dataset.i18nPh)});
+  
+  fillSelect($("#distSel"),districts,true);
+  fillSelect($("#catSel"),categories,true);
+  fillSelect($("#fInterest"),interests,true);
+  renderCircles();renderCircleDetail();renderSkills();
+  renderQuote();renderSteps();renderPromises();renderProgramMsg();
+  renderRegHead();renderPrepared();
+  $("#screenTitle").textContent=TITLES[current][lang];
+  $("#backBtn").setAttribute("aria-label",stack.length<=1?(lang==="ml"?"ഹോം":"Home"):(lang==="ml"?"തിരികെ":"Back"));
+}
+$("#langMl").addEventListener("click",function(){applyLang("ml")});
+$("#langEn").addEventListener("click",function(){applyLang("en")});
+
+/* ---------- video opening ----------
+   The uploaded film plays first, full-screen. When it ends
+   (or Skip is tapped) the website shows. Tapping the logo replays it. */
+var introDone=false,introSafety=null,introSrc="",introWantsPlay=false,introRetried=false;
+/* Portrait screens get the portrait cut (full frame over a blurred
+   colour backdrop, logo and girl never cropped); wider screens get
+   the landscape film. Both play edge to edge, cover, and both are
+   small faststart encodes so they start quickly on mobile data.
+   The poster is the film's first frame, so loading never flashes a
+   later scene before jumping back to the dark opening. */
+function pickIntroSrc(){
+  var v=$("#introVideo");
+  var portrait=window.matchMedia("(max-aspect-ratio: 1/1)").matches;
+  var src=portrait?"assets/media-c6ade25bee.mp4":"assets/media-bf0dcc4d35.mp4";
+  v.poster=portrait?"assets/media-258e2c41bc.jpg":"assets/media-fd6907d3b0.jpg";
+  /* Setting src starts loading by itself; an extra load() call here
+     (or seeking before metadata) makes some mobile browsers abort
+     the play() that follows, which left the film stuck on deploy. */
+  if(src!==introSrc){introSrc=src;v.src=src}
+}
+function armIntroSafety(ms){
+  if(introSafety)clearTimeout(introSafety);
+  introSafety=setTimeout(introFinish,ms);
+}
+/* Autoplay only works muted + inline, and the muted flag must be set
+   as a property (not just the attribute) before every attempt.
+   A rejected play() is not the end: NotAllowedError shows the tap
+   button, anything else (AbortError while still loading) retries
+   when the browser says it can play. */
+function attemptIntroPlay(){
+  var ov=$("#intro"),v=$("#introVideo");
+  if(introDone||!introWantsPlay||!v.paused)return;
+  v.muted=true;v.defaultMuted=true;
+  try{v.playsInline=true}catch(e){}
+  var p=null;
+  try{p=v.play()}catch(e){ov.classList.add("blocked");return}
+  if(p&&p.then){
+    p.then(function(){ov.classList.remove("blocked");ov.classList.remove("loading")})
+     .catch(function(err){
+       if(introDone||!introWantsPlay)return;
+       if(err&&err.name==="NotAllowedError")ov.classList.add("blocked");
+       else setTimeout(attemptIntroPlay,450);
+     });
+  }
+}
+function introFinish(){
+  if(introDone)return;introDone=true;introWantsPlay=false;
+  if(introSafety){clearTimeout(introSafety);introSafety=null}
+  var ov=$("#intro"),app=$("#app"),v=$("#introVideo");
+  try{v.pause()}catch(e){}
+  navGo("home");
+  app.classList.remove("site-pop");void app.offsetWidth;app.classList.add("site-pop");
+  ov.classList.add("leaving");
+  setTimeout(function(){
+    ov.classList.remove("open");ov.classList.remove("leaving");ov.classList.remove("playing");ov.classList.remove("blocked");ov.classList.remove("loading");ov.classList.remove("quote-show");
+    app.classList.remove("site-pop");
+  },850);
+}
+function startIntro(){
+  var ov=$("#intro"),v=$("#introVideo");
+  pickIntroSrc();
+  introDone=false;introWantsPlay=true;introRetried=false;
+  ov.classList.remove("leaving");ov.classList.remove("blocked");ov.classList.remove("quote-show");
+  ov.classList.add("open");ov.classList.add("loading");
+  ov.classList.remove("playing");void ov.offsetWidth;ov.classList.add("playing");
+  $("#introBar").style.width="0";
+  /* Rewind only when metadata is in (a replay); seeking a video that
+     is still loading can abort playback on mobile browsers. */
+  if(v.readyState>=1&&v.currentTime>0.05){try{v.currentTime=0}catch(e){}}
+  attemptIntroPlay();
+  armIntroSafety(18000);
+}
+$$(".logo-trigger").forEach(function(el){el.addEventListener("click",startIntro)});
+$("#introSkip").addEventListener("click",introFinish);
+$("#introPlay").addEventListener("click",function(){
+  var v=$("#introVideo");
+  $("#intro").classList.remove("blocked");
+  if(v.error||v.readyState===0){try{v.load()}catch(e){}}
+  attemptIntroPlay();
+});
+/* Tapping anywhere on the film (except Skip) also starts it if the
+   browser held autoplay back. */
+$("#intro").addEventListener("click",function(e){
+  if(e.target.id==="introSkip")return;
+  if(introWantsPlay&&$("#introVideo").paused)attemptIntroPlay();
+});
+/* Retry as soon as enough of the film has arrived, and keep the
+   safety timer honest: it only ends the intro if the film truly
+   never plays, never mid-film on a slow connection. */
+["loadeddata","canplay","canplaythrough"].forEach(function(ev){
+  $("#introVideo").addEventListener(ev,attemptIntroPlay);
+});
+$("#introVideo").addEventListener("playing",function(){
+  var ov=$("#intro");
+  ov.classList.remove("blocked");ov.classList.remove("loading");
+  if(this.duration)armIntroSafety(Math.min(20000,Math.max(6000,(this.duration-this.currentTime+4)*1000)));
+});
+["waiting","stalled"].forEach(function(ev){
+  $("#introVideo").addEventListener(ev,function(){
+    if(introWantsPlay&&!introDone){$("#intro").classList.add("loading");armIntroSafety(15000)}
+  });
+});
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)attemptIntroPlay();
+});
+/* The film ends on the logo; hold that last frame a breath so the
+   closing quote can be read, then the webpage takes over. */
+$("#introVideo").addEventListener("ended",function(){
+  if($("#intro").classList.contains("quote-show")&&!introDone)setTimeout(introFinish,1400);
+  else introFinish();
+});
+/* One silent reload on a network error; only give up to the webpage
+   if the film still cannot load after that. */
+$("#introVideo").addEventListener("error",function(){
+  if(introDone||!introWantsPlay)return;
+  if(!introRetried){introRetried=true;try{this.load()}catch(e){}setTimeout(attemptIntroPlay,400)}
+  else introFinish();
+});
+$("#introVideo").addEventListener("timeupdate",function(){
+  if(!this.duration)return;
+  $("#introBar").style.width=(this.currentTime/this.duration*100)+"%";
+  /* Last seconds: the quote fades into the dark bands, top then bottom. */
+  if(this.duration-this.currentTime<=3.4)$("#intro").classList.add("quote-show");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("#intro").classList.contains("open"))introFinish();
+});
+/* ---------- init ---------- */
+fillSelect($("#distSel"),districts,false);
+fillSelect($("#catSel"),categories,false);
+fillSelect($("#fInterest"),interests,false);
+applyLang("ml");
+renderScreen("home");
+startIntro();
+</script>
+</body>
+</html>
